@@ -24,6 +24,30 @@
           "value": "本题考察在仅限制量子消息维数的条件下，增加测量设置能否使标准制备与测量实验中的乘积测量逼近各向同性态的转向基准。"
         }
       },
+      "review": {
+        "boundary_cases": "The physical visibility belongs to the closed unit interval with strict approach from above. The dimension two case is included and dimension one has no defined benchmark quotient. Constant adaptive choices cover independent measurements, and zero effects or zero Kraus matrices provide harmless padding.",
+        "correspondence": {
+          "conclusion": "For every dimension and accuracy there is a legal product measurement protocol whose entire conditional probability table cannot be reproduced by any unassisted strategy with a message of the same dimension and input-independent shared randomness.",
+          "correspondence": "Finite Kraus matrices implement the input-indexed channels. The selected adaptive order and stochastic postprocessing give the effective output POVM. The negated single-message simulation precisely encodes certification of the witnessed probability table.",
+          "definitions": "Sections II and III supply the local communication model, both adaptive product measurement orders, the unassisted model and the isotropic state. The last section supplies the harmonic steering benchmark.",
+          "hypotheses": "A dimension of at least two and a positive real accuracy are given. The witness visibility is physical and strictly within that accuracy above the benchmark. The alphabets are finite and nonempty, the channel is trace preserving, and the measurements and classical postprocessing are normalized.",
+          "reviewer": "site-review-USku5UolEFXMUqY-rMGV9rexqBya031WOFK9pyPgmKw",
+          "scope": "The question concerns the standard scenario and dimensions of at least two. Section VI Conjecture One asks for a sharp symmetric two-sender game score over odd prime dimensions. Section VII and the paragraph after Proposition One give the independent origin of the present task.",
+          "source_statement": "The right column of Section VII on page seven explicitly asks whether product measurements in standard entanglement-assisted prepare and measure can reach the isotropic steering visibility in the limit of many settings."
+        },
+        "dependencies": "The formation of the target uses Mathlib matrix and finite-sum operations, finite Kraus representation and the finite convex hull of attainable unassisted tables. The necessary steering condition and prime-dimensional construction are background results from the source.",
+        "domains": "The dimension and alphabet sizes are natural numbers, visibilities and weights are real, and finite quantum operators are complex matrices. The two tensor factors and the message each have the selected dimension.",
+        "evidence": {
+          "audit_sha256": "4ad76de852c2f24e65c0664b54a06335d5221fcdde18f518621961bf11cd582c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f012252eaddd4b27ea5ff0dfd203cedb59293b4bb863c91dc58d6c7832b79679"
+        },
+        "nonvacuity": "The harmonic benchmark is at most one half, so a positive tolerance always gives a nonempty physical visibility window. Valid finite local protocols and unassisted strategies both exist. The proposition requires genuine exclusion of every simulator at the chosen visibility.",
+        "preparer": "site-publication-4a565fec4060f54b4df5c711ea8d1adf259a596b",
+        "reviewer": "site-review-USku5UolEFXMUqY-rMGV9rexqBya031WOFK9pyPgmKw",
+        "source_sha256": "3be24fd8c4d42d20cde83c5ae9369ed005ba0748eabe599be237f92e14684e22",
+        "target_digest": "5130c745fdfed8c80f1b666b3abb27cc33453a1750fbaa76ee3238e37ed196e8"
+      },
       "source": {
         "authors": [
           "Pharnam Bakhshinezhad",
@@ -37,7 +61,7 @@
         "revision": "4a565fec4060f54b4df5c711ea8d1adf259a596b",
         "sha256": "3be24fd8c4d42d20cde83c5ae9369ed005ba0748eabe599be237f92e14684e22"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5130c745fdfed8c80f1b666b3abb27cc33453a1750fbaa76ee3238e37ed196e8"
     }
   }
