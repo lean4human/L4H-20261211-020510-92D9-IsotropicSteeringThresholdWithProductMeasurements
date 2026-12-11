@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $d\\ge 2$ let\n$$\n|\\phi_d^+\\rangle=\\frac{1}{\\sqrt d}\\sum_{i=0}^{d-1}|ii\\rangle,\\qquad\n\\rho_v=v|\\phi_d^+\\rangle\\langle\\phi_d^+|+(1-v)\\frac{I_{d^2}}{d^2},\\quad 0\\le v\\le 1.\n$$",
+      "id": "isotropic-state",
+      "lean_fragment": "  ∀ d : ℕ, 2 ≤ d →\n    let Sys := Fin d\n    let Mat := Matrix Sys Sys ℂ\n    let PairMat := Matrix (Sys × Sys) (Sys × Sys) ℂ\n    let tensor : Mat → Mat → PairMat := fun A B => Matrix.kronecker A B\n    let maximallyEntangled : PairMat := fun i j =>\n      if i.1 = i.2 ∧ j.1 = j.2 then 1 / (d : ℂ) else 0\n    let isotropic : ℝ → PairMat := fun v =>\n      (v : ℂ) • maximallyEntangled + ((1 - (v : ℂ)) / (d : ℂ) ^ 2) • (1 : PairMat)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The steering benchmark quoted in the paper is\n$$\nt_d=\\frac{H_d-1}{d-1},\\qquad H_d=\\sum_{k=1}^{d}\\frac{1}{k}.\n$$",
+      "id": "steering-benchmark",
+      "lean_fragment": "    let harmonic : ℝ := ∑ k : Fin d, 1 / ((k.val : ℝ) + 1)\n    let steeringVisibility : ℝ := (harmonic - 1) / ((d : ℝ) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every such $d$ and every $\\varepsilon>0$ there exist a visibility $v\\in[0,1]$ with $t_d<v<t_d+\\varepsilon$ and a protocol with finitely many settings whose conditional distribution $p(c\\mid x,z)$ cannot be simulated with a $d$-dimensional quantum message and shared classical randomness alone? The finite numbers of inputs, settings and outcomes can depend on $d$ and $\\varepsilon$.",
+      "id": "finite-approach",
+      "lean_fragment": "    ∀ ε : ℝ, 0 < ε →\n      ∃ (v : ℝ) (nX nZ nOut nR nC nK : ℕ),\n        0 ≤ v ∧ v ≤ 1 ∧ steeringVisibility < v ∧ v < steeringVisibility + ε ∧\n        0 < nX ∧ 0 < nZ ∧ 0 < nOut ∧ 0 < nR ∧ 0 < nC ∧ 0 < nK ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Alice and Charlie share $\\rho_v$ on systems $A$ and $C$, each of dimension $d$. On input $x$, Alice applies an arbitrary completely positive trace-preserving map $\\Lambda_x$ from $A$ to a message system $R$ of dimension $d$ and sends $R$ to Charlie.",
+      "id": "cptp-encoding",
+      "lean_fragment": "    let encode := fun {n : ℕ} (K : Fin n → Mat) (state : PairMat) =>\n      ∑ j : Fin n, tensor (K j) (1 : Mat) * state *\n        (tensor (K j) (1 : Mat)).conjTranspose\n    let born : PairMat → PairMat → ℝ := fun state effect =>\n      (Matrix.trace (state * effect)).re\n    ∀ ε : ℝ, 0 < ε →\n      ∃ (v : ℝ) (nX nZ nOut nR nC nK : ℕ),\n        0 ≤ v ∧ v ≤ 1 ∧ steeringVisibility < v ∧ v < steeringVisibility + ε ∧\n        0 < nX ∧ 0 < nZ ∧ 0 < nOut ∧ 0 < nR ∧ 0 < nC ∧ 0 < nK ∧\n        ∃ (K : Fin nX → Fin nK → Mat)\n          (post : Fin nZ → Fin nR → Fin nC → Fin nOut → ℝ)\n          (effect : Fin nZ → Fin nOut → PairMat),\n          (∀ x, (∑ j : Fin nK, (K x j).conjTranspose * K x j) = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On input $z$, Charlie measures $R$ and $C$ locally, with finite outcome sets. The measurement on either system may be chosen using the result on the other if it is performed second. When both measurements are independent, their POVMs are simply chosen by $z$. Here each POVM consists of positive semidefinite effects summing to the identity. Charlie applies a stochastic rule $q(c\\mid z,a,b)$ to the local results $a$ on $R$ and $b$ on $C$. The rule can use the setting by including it in the local outcome labels.\n\nIf $E_{ab\\mid z}$ is the tensor product of the two local effects for that pair of outcomes, with the second effect conditioned on the first result in the adaptive case",
+      "id": "adaptive-product-measurements",
+      "lean_fragment": "        ∃ (K : Fin nX → Fin nK → Mat)\n          (post : Fin nZ → Fin nR → Fin nC → Fin nOut → ℝ)\n          (effect : Fin nZ → Fin nOut → PairMat),\n          (∀ x, (∑ j : Fin nK, (K x j).conjTranspose * K x j) = 1) ∧\n          (∀ z a b, (∀ c, 0 ≤ post z a b c) ∧ (∑ c : Fin nOut, post z a b c) = 1) ∧\n          (∀ z,\n            (∃ (N : Fin nR → Mat) (M : Fin nR → Fin nC → Mat),\n              povm N ∧ (∀ a, povm (M a)) ∧\n              ∀ c, effect z c =\n                ∑ a : Fin nR, ∑ b : Fin nC, (post z a b c : ℂ) • tensor (N a) (M a b)) ∨\n            (∃ (M : Fin nC → Mat) (N : Fin nC → Fin nR → Mat),\n              povm M ∧ (∀ b, povm (N b)) ∧\n              ∀ c, effect z c =\n                ∑ a : Fin nR, ∑ b : Fin nC, (post z a b c : ℂ) • tensor (N b a) (M b))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $E_{ab\\mid z}$ is the tensor product of the two local effects for that pair of outcomes, with the second effect conditioned on the first result in the adaptive case, the observed distribution is\n$$\np(c\\mid x,z)=\n\\sum_{a,b}q(c\\mid z,a,b)\\operatorname{tr}\\!\\left[\n(\\Lambda_x\\otimes\\operatorname{id}_C)(\\rho_v)E_{ab\\mid z}\n\\right].\n$$",
+      "id": "observed-distribution",
+      "lean_fragment": "    let born : PairMat → PairMat → ℝ := fun state effect =>\n      (Matrix.trace (state * effect)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The simulation model permits arbitrary $d$-dimensional density matrices $\\alpha_{x,\\lambda}$ and arbitrary POVMs $\\{B_{c\\mid z,\\lambda}\\}_c$ on the message. A simulation must satisfy\n$$\np(c\\mid x,z)=\\sum_\\lambda w_\\lambda\n\\operatorname{tr}\\!\\left(\\alpha_{x,\\lambda}B_{c\\mid z,\\lambda}\\right)\n\\quad\\text{for all }x,z,c,\n$$\nwhere the weights of the shared classical variable are nonnegative, sum to one and are independent of both inputs. For finite input and outcome sets a finite mixture suffices, since the fixed-strategy distributions form a compact set in a finite-dimensional real vector space.",
+      "id": "unassisted-model",
+      "lean_fragment": "          ¬ (∃ (nL : ℕ) (w : Fin nL → ℝ) (A : Fin nL → Fin nX → Mat)\n                (B : Fin nL → Fin nZ → Fin nOut → Mat),\n              (∀ l, 0 ≤ w l) ∧ (∑ l : Fin nL, w l) = 1 ∧\n              (∀ l x, density (A l x)) ∧ (∀ l z, povm (B l z)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose conditional distribution $p(c\\mid x,z)$ cannot be simulated with a $d$-dimensional quantum message and shared classical randomness alone?",
+      "id": "certification-direction",
+      "lean_fragment": "          ¬ (∃ (nL : ℕ) (w : Fin nL → ℝ) (A : Fin nL → Fin nX → Mat)\n                (B : Fin nL → Fin nZ → Fin nOut → Mat),\n              (∀ l, 0 ≤ w l) ∧ (∑ l : Fin nL, w l) = 1 ∧\n              (∀ l x, density (A l x)) ∧ (∀ l z, povm (B l z)) ∧\n              ∀ x z c, born (encode (K x) (isotropic v)) (effect z c) =\n                ∑ l : Fin nL, w l * (Matrix.trace (A l x * B l z c)).re)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4a565fec4060f54b4df5c711ea8d1adf259a596b",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks for each dimension of at least two and every positive accuracy for a finite protocol at a physical visibility strictly above and within that accuracy of the harmonic steering benchmark. Its correlations must defeat every unassisted simulation that uses the same message dimension and shared classical randomness.",
+      "credit": "Pharnam Bakhshinezhad, Mohammad Mehboudi, Carles Roch i Carceller and Armin Tavakoli pose this question in the discussion of their 2024 paper and prove the necessary steering condition in Proposition One. The paper credits H. M. Wiseman, S. J. Jones and A. C. Doherty for the isotropic steering benchmark.",
+      "motivation": "Product measurements are experimentally simpler than entangled joint measurements. The question asks how far increasing the number of settings can improve the noise tolerance of entanglement certification with a dimension bound on one quantum message.",
+      "statement": "In the standard entanglement-assisted prepare-and-measure scenario, can product measurements certify the entanglement of an isotropic state at visibilities arbitrarily close to the steering threshold from above?\n\nFor each integer $d\\ge 2$ let\n$$\n|\\phi_d^+\\rangle=\\frac{1}{\\sqrt d}\\sum_{i=0}^{d-1}|ii\\rangle,\\qquad\n\\rho_v=v|\\phi_d^+\\rangle\\langle\\phi_d^+|+(1-v)\\frac{I_{d^2}}{d^2},\\quad 0\\le v\\le 1.\n$$\nThe steering benchmark quoted in the paper is\n$$\nt_d=\\frac{H_d-1}{d-1},\\qquad H_d=\\sum_{k=1}^{d}\\frac{1}{k}.\n$$\nIs it true that for every such $d$ and every $\\varepsilon>0$ there exist a visibility $v\\in[0,1]$ with $t_d<v<t_d+\\varepsilon$ and a protocol with finitely many settings whose conditional distribution $p(c\\mid x,z)$ cannot be simulated with a $d$-dimensional quantum message and shared classical randomness alone? The finite numbers of inputs, settings and outcomes can depend on $d$ and $\\varepsilon$.",
+      "title": "Can standard entanglement-assisted prepare-and-measure with product measurements reach the isotropic steering threshold?"
+    },
+    "zh": {
+      "contribution": "命题询问对每个至少为二的维数和任意正精度，能否找到一个有限的乘积测量协议。协议的物理可见度须高于由调和数给出的转向基准，且与基准的距离小于指定精度。所得条件概率表须排除使用同维量子消息与共享经典随机性的所有无纠缠模拟。",
+      "credit": "Pharnam Bakhshinezhad、Mohammad Mehboudi、Carles Roch i Carceller 和 Armin Tavakoli 在二〇二四年论文讨论部分提出本题，并在命题一证明转向的必要性。论文将各向同性态的转向基准归功于 H. M. Wiseman、S. J. Jones 和 A. C. Doherty。",
+      "motivation": "乘积测量可以分别对两个系统实施。本题考察仅限制一条量子消息维数时，增加测量设置数能在多大程度上提高各向同性态纠缠认证的抗噪能力。",
+      "statement": "在标准纠缠辅助制备与测量场景中，乘积测量能否在任意接近转向阈值且高于该阈值的可见度下认证各向同性态的纠缠？\n\n对每个整数 $d\\ge 2$，令\n$$\n|\\phi_d^+\\rangle=\\frac{1}{\\sqrt d}\\sum_{i=0}^{d-1}|ii\\rangle,\\qquad\n\\rho_v=v|\\phi_d^+\\rangle\\langle\\phi_d^+|+(1-v)\\frac{I_{d^2}}{d^2},\\quad 0\\le v\\le 1.\n$$\n论文引用的转向基准为\n$$\nt_d=\\frac{H_d-1}{d-1},\\qquad H_d=\\sum_{k=1}^{d}\\frac{1}{k}.\n$$\n是否对每个这样的 $d$ 和每个 $\\varepsilon>0$，都存在可见度 $v\\in[0,1]$ 满足 $t_d<v<t_d+\\varepsilon$，以及一个有限设置协议，使其条件分布 $p(c\\mid x,z)$ 无法只用 $d$ 维量子消息和共享经典随机性模拟？输入数、设置数和结果数都是有限的，可以依赖于 $d$ 和 $\\varepsilon$。",
+      "title": "标准纠缠辅助制备与测量中的乘积测量能逼近各向同性态的转向阈值吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-020510-92D9-IsotropicSteeringThresholdWithProductMeasurements",
+  "review_scope": {
+    "boundary_cases": "The physical visibility belongs to the closed unit interval with strict approach from above. The dimension two case is included and dimension one has no defined benchmark quotient. Constant adaptive choices cover independent measurements, and zero effects or zero Kraus matrices provide harmless padding.",
+    "correspondence": {
+      "conclusion": "For every dimension and accuracy there is a legal product measurement protocol whose entire conditional probability table cannot be reproduced by any unassisted strategy with a message of the same dimension and input-independent shared randomness.",
+      "correspondence": "Finite Kraus matrices implement the input-indexed channels. The selected adaptive order and stochastic postprocessing give the effective output POVM. The negated single-message simulation precisely encodes certification of the witnessed probability table.",
+      "definitions": "Sections II and III supply the local communication model, both adaptive product measurement orders, the unassisted model and the isotropic state. The last section supplies the harmonic steering benchmark.",
+      "hypotheses": "A dimension of at least two and a positive real accuracy are given. The witness visibility is physical and strictly within that accuracy above the benchmark. The alphabets are finite and nonempty, the channel is trace preserving, and the measurements and classical postprocessing are normalized.",
+      "reviewer": "site-review-USku5UolEFXMUqY-rMGV9rexqBya031WOFK9pyPgmKw",
+      "scope": "The question concerns the standard scenario and dimensions of at least two. Section VI Conjecture One asks for a sharp symmetric two-sender game score over odd prime dimensions. Section VII and the paragraph after Proposition One give the independent origin of the present task.",
+      "source_statement": "The right column of Section VII on page seven explicitly asks whether product measurements in standard entanglement-assisted prepare and measure can reach the isotropic steering visibility in the limit of many settings."
+    },
+    "dependencies": "The formation of the target uses Mathlib matrix and finite-sum operations, finite Kraus representation and the finite convex hull of attainable unassisted tables. The necessary steering condition and prime-dimensional construction are background results from the source.",
+    "domains": "The dimension and alphabet sizes are natural numbers, visibilities and weights are real, and finite quantum operators are complex matrices. The two tensor factors and the message each have the selected dimension.",
+    "nonvacuity": "The harmonic benchmark is at most one half, so a positive tolerance always gives a nonempty physical visibility window. Valid finite local protocols and unassisted strategies both exist. The proposition requires genuine exclusion of every simulator at the chosen visibility.",
+    "preparer": "site-publication-4a565fec4060f54b4df5c711ea8d1adf259a596b",
+    "reviewer": "site-review-USku5UolEFXMUqY-rMGV9rexqBya031WOFK9pyPgmKw",
+    "source_sha256": "3be24fd8c4d42d20cde83c5ae9369ed005ba0748eabe599be237f92e14684e22",
+    "target_digest": "5130c745fdfed8c80f1b666b3abb27cc33453a1750fbaa76ee3238e37ed196e8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pharnam Bakhshinezhad",
+      "Mohammad Mehboudi",
+      "Carles Roch i Carceller",
+      "Armin Tavakoli"
+    ],
+    "locator": "Section VII, page 7, the discussion paragraph on approaching the steering threshold by increasing the number of measurements.",
+    "path": "README.md",
+    "prior_credit": "Bakhshinezhad, Mehboudi, Roch i Carceller and Tavakoli posed the attainability question and proved the necessary steering condition in Proposition 1. Wiseman, Jones and Doherty derived the isotropic steering benchmark cited in the question.",
+    "revision": "4a565fec4060f54b4df5c711ea8d1adf259a596b",
+    "sha256": "3be24fd8c4d42d20cde83c5ae9369ed005ba0748eabe599be237f92e14684e22"
+  },
+  "source_digest": "3be24fd8c4d42d20cde83c5ae9369ed005ba0748eabe599be237f92e14684e22",
+  "sources": {
+    "README.md": {
+      "sha256": "3be24fd8c4d42d20cde83c5ae9369ed005ba0748eabe599be237f92e14684e22"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d →\n    let Sys := Fin d\n    let Mat := Matrix Sys Sys ℂ\n    let PairMat := Matrix (Sys × Sys) (Sys × Sys) ℂ\n    let tensor : Mat → Mat → PairMat := fun A B => Matrix.kronecker A B\n    let maximallyEntangled : PairMat := fun i j =>\n      if i.1 = i.2 ∧ j.1 = j.2 then 1 / (d : ℂ) else 0\n    let isotropic : ℝ → PairMat := fun v =>\n      (v : ℂ) • maximallyEntangled + ((1 - (v : ℂ)) / (d : ℂ) ^ 2) • (1 : PairMat)\n    let harmonic : ℝ := ∑ k : Fin d, 1 / ((k.val : ℝ) + 1)\n    let steeringVisibility : ℝ := (harmonic - 1) / ((d : ℝ) - 1)\n    let povm := fun {n : ℕ} (M : Fin n → Mat) =>\n      (∀ a, (M a).PosSemidef) ∧ (∑ a : Fin n, M a) = 1\n    let density : Mat → Prop := fun A => A.PosSemidef ∧ Matrix.trace A = 1\n    let encode := fun {n : ℕ} (K : Fin n → Mat) (state : PairMat) =>\n      ∑ j : Fin n, tensor (K j) (1 : Mat) * state *\n        (tensor (K j) (1 : Mat)).conjTranspose\n    let born : PairMat → PairMat → ℝ := fun state effect =>\n      (Matrix.trace (state * effect)).re\n    ∀ ε : ℝ, 0 < ε →\n      ∃ (v : ℝ) (nX nZ nOut nR nC nK : ℕ),\n        0 ≤ v ∧ v ≤ 1 ∧ steeringVisibility < v ∧ v < steeringVisibility + ε ∧\n        0 < nX ∧ 0 < nZ ∧ 0 < nOut ∧ 0 < nR ∧ 0 < nC ∧ 0 < nK ∧\n        ∃ (K : Fin nX → Fin nK → Mat)\n          (post : Fin nZ → Fin nR → Fin nC → Fin nOut → ℝ)\n          (effect : Fin nZ → Fin nOut → PairMat),\n          (∀ x, (∑ j : Fin nK, (K x j).conjTranspose * K x j) = 1) ∧\n          (∀ z a b, (∀ c, 0 ≤ post z a b c) ∧ (∑ c : Fin nOut, post z a b c) = 1) ∧\n          (∀ z,\n            (∃ (N : Fin nR → Mat) (M : Fin nR → Fin nC → Mat),\n              povm N ∧ (∀ a, povm (M a)) ∧\n              ∀ c, effect z c =\n                ∑ a : Fin nR, ∑ b : Fin nC, (post z a b c : ℂ) • tensor (N a) (M a b)) ∨\n            (∃ (M : Fin nC → Mat) (N : Fin nC → Fin nR → Mat),\n              povm M ∧ (∀ b, povm (N b)) ∧\n              ∀ c, effect z c =\n                ∑ a : Fin nR, ∑ b : Fin nC, (post z a b c : ℂ) • tensor (N b a) (M b))) ∧\n          ¬ (∃ (nL : ℕ) (w : Fin nL → ℝ) (A : Fin nL → Fin nX → Mat)\n                (B : Fin nL → Fin nZ → Fin nOut → Mat),\n              (∀ l, 0 ≤ w l) ∧ (∑ l : Fin nL, w l) = 1 ∧\n              (∀ l x, density (A l x)) ∧ (∀ l z, povm (B l z)) ∧\n              ∀ x z c, born (encode (K x) (isotropic v)) (effect z c) =\n                ∑ l : Fin nL, w l * (Matrix.trace (A l x * B l z c)).re)\n",
+    "state": "preparing",
+    "target_digest": "5130c745fdfed8c80f1b666b3abb27cc33453a1750fbaa76ee3238e37ed196e8"
+  },
+  "target_id": "proposition"
+}

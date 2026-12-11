@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The marked closed interval includes pure white noise and the pure maximally entangled state as physical endpoints. Dimension one is outside the threshold question.",
+      "clause": "isotropic-state",
+      "conclusion": "The state is the convex combination of the maximally entangled projector and white noise, with the visibility weighting the projector.",
+      "definitions": "The normalized maximally entangled vector has equal coefficients on matched basis pairs. Its projector has reciprocal-dimension entries exactly when both indexing pairs are matched.",
+      "dependencies": "The Lean target uses complex matrices on the paired index set and the matrix identity. The real visibility is coerced to the scalar field.",
+      "hypotheses": "Alice and Charlie each have dimension equal to the stated dimension. The white-noise term is the identity on their tensor product divided by its dimension.",
+      "nonvacuity": "Both matrices have unit trace, and the visibility interval makes their normalized mixture a valid density matrix.",
+      "quantifiers": "The target starts with every natural dimension at least two. The visibility is selected later for each positive tolerance.",
+      "scope_and_credit": "The maximally entangled state is defined in Section III A. Equation twelve specializes the paper to the isotropic family used in the discussion question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension two the benchmark equals one half. Every admissible dimension has a positive benchmark at most one half, since it averages reciprocals starting at two.",
+      "clause": "steering-benchmark",
+      "conclusion": "The benchmark divides the harmonic sum minus one by the dimension minus one, as in the discussion.",
+      "definitions": "The finite sum runs over the reciprocals from one through the dimension. Lean enumerates the corresponding positive denominators by adding one to the zero-based index.",
+      "dependencies": "The target forms the arithmetic benchmark and uses it in the existential visibility conditions. Its role there is the value quoted in the source.",
+      "hypotheses": "The dimension lower bound makes the dimension minus one positive and every term of the harmonic sum well-defined.",
+      "nonvacuity": "Because the benchmark lies strictly below one, the physical visibility window contains points above it for every positive tolerance.",
+      "quantifiers": "There is one benchmark for each dimension in the universal domain. It depends on the dimension alone.",
+      "scope_and_credit": "The discussion attributes this isotropic steering benchmark to Wiseman, Jones and Doherty through reference thirty-five. The question of attaining it in communication is the four paper authors’ contribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tolerance can be arbitrarily small. The strict lower bound expresses approach from above, while the closed physical upper bound permits visibility one when consistent with the tolerance.",
+      "clause": "finite-approach",
+      "conclusion": "The protocol sizes are positive finite numbers chosen after the dimension and tolerance, allowing witnesses of increasing size as accuracy improves.",
+      "definitions": "A finite settings witness suffices at each requested accuracy. Repetition of an existing setting extends a witness to larger setting sets without destroying its certification.",
+      "dependencies": "The finite types index sender inputs, receiver settings, final outcomes, both local outcome sets and Kraus operators. No uniform size bound is postulated.",
+      "hypotheses": "Visibility lies in the physical unit interval and strictly above the benchmark with a gap strictly smaller than the given tolerance.",
+      "nonvacuity": "The inequalities admit physical visibility choices at each accuracy because the benchmark is strictly below one. The substantive obligation is to find a certifying protocol at such a visibility.",
+      "quantifiers": "After the fixed dimension, the target quantifies over every positive real tolerance and then chooses visibility and finite protocol sizes jointly.",
+      "scope_and_credit": "This expresses the authors’ limit of many measurements in the standard scenario. The prime restriction of the concrete Section III construction does not enter the Section VII question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Allowing zero Kraus matrices pads maps of different ranks to a common finite size without affecting any output state.",
+      "clause": "cptp-encoding",
+      "conclusion": "The output of the encoding is the dimension-bounded quantum message and its correlations with Charlie’s already-held subsystem.",
+      "definitions": "The Kraus sum applied to the shared state acts on Alice’s subsystem and tensors each Kraus matrix with the identity on Charlie’s subsystem.",
+      "dependencies": "Finite-dimensional complete positivity has a Kraus representation, and the trace-preservation test is the stated matrix identity.",
+      "hypotheses": "For each input, the sum of the adjoint products of its Kraus operators equals the identity, implementing the trace-preserving requirement.",
+      "nonvacuity": "An identity channel with a single Kraus matrix is legal, showing that the encoding constraints themselves permit ordinary channels.",
+      "quantifiers": "A witness chooses one encoding map for each sender input. There is a finite positive Kraus count shared across this finite input alphabet.",
+      "scope_and_credit": "This is Alice’s one-message channel in the standard model of Section II. The fixed input and output dimension follows from the isotropic specialization and the message bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Independent product measurements use a second POVM constant in the first result. Zero effects pad different finite outcome counts, and deterministic postprocessing is allowed.",
+      "clause": "adaptive-product-measurements",
+      "conclusion": "The two Lean branches use the message outcome to index Charlie’s second POVM or use Charlie’s outcome to index the second message POVM. Both keep message then Charlie tensor-factor order.",
+      "definitions": "The local effects are positive semidefinite and sum to the identity. A joint effect for each final outcome is assembled as a weighted sum of tensor products.",
+      "dependencies": "The completeness and positivity predicate is shared by the two local measurement orders. Tensor products and normalization ensure valid final effects.",
+      "hypotheses": "For every setting and pair of local outcomes, all classical postprocessing probabilities are nonnegative and sum to one over final outcomes.",
+      "nonvacuity": "Identity effects with one outcome and a deterministic final-output rule provide a legal product procedure, leaving the certification requirement substantive.",
+      "quantifiers": "For each receiver setting the target permits either order of local measurement, and in either order specifies the second POVM for every outcome of the first.",
+      "scope_and_credit": "The source explicitly describes both adaptive forms after Equation two. Depending explicitly on the setting in the classical rule is equivalent to keeping the setting in the outcome labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero-probability postprocessing branch contributes zero, and the formula remains valid for the independent case and for singleton outcome alphabets.",
+      "clause": "observed-distribution",
+      "conclusion": "Linearity of the trace expands the probability with the weighted final effect to the displayed sum, including the conditional second effect in either adaptive order.",
+      "definitions": "The encoded bipartite state is paired with the joint effect by the trace of their product, with the real part used in Lean.",
+      "dependencies": "The trace formula uses the encoded matrix and the joint effect already defined in the target. The trace of a product of Hermitian matrices is real.",
+      "hypotheses": "The trace uses the encoded isotropic state and the fixed-setting final effect built from a legal product measurement and normalized classical rule.",
+      "nonvacuity": "State normalization and final-effect completeness make the resulting real probabilities sum to one for every input and setting.",
+      "quantifiers": "Each triple of sender input, receiver setting and final outcome has one Born probability. The weighted sum ranges over both local outcome labels.",
+      "scope_and_credit": "This is the probability table of the standard model. The symmetric game defines a success score from a different table with an additional sender input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single strategy has one mixture branch of weight one. An empty branch index cannot satisfy the normalization requirement, and zero weight branches are harmless.",
+      "clause": "unassisted-model",
+      "conclusion": "An unassisted model predicts each probability by averaging the single-message Born probabilities over the common shared variable.",
+      "definitions": "In each random branch, a prepared message state is a positive semidefinite unit-trace matrix. The corresponding receiver effects form a POVM on the message space.",
+      "dependencies": "The finite convex hull representation applies because all alphabets of each chosen protocol are finite. Equality is imposed over all inputs and outputs in the following Lean clause.",
+      "hypotheses": "Weights are nonnegative and jointly normalized. The weights have a shared-variable index only, so neither party’s input changes their law.",
+      "nonvacuity": "The sets of finite-dimensional density matrices and finite POVMs are compact. Their fixed-strategy table image is compact, and its finite-dimensional convex hull contains all shared-randomness averages.",
+      "quantifiers": "The candidate simulation chooses a single shared random law, input-indexed preparations and setting-indexed POVMs for the entire probability table.",
+      "scope_and_credit": "Section II gives the state and arbitrary message POVM model in Equation three and expressly permits shared classical randomness. Charlie holds only the transmitted message in this simulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at particular settings or outputs cannot replace equality throughout the table. Increasing the number of settings preserves an existing failure of simulability by restriction to the original settings.",
+      "clause": "certification-direction",
+      "conclusion": "The Lean negation applies to existence of a single legal simulator that reproduces the full table. It therefore has the certification direction asked in the source.",
+      "definitions": "Certification means that the chosen distribution lies outside the set of unassisted dimension-bounded tables with shared classical randomness.",
+      "dependencies": "The target compares real Born traces in message dimension and uses equality of the full table. Proposition one proves the necessary steering condition, and Corollary one gives a specific sufficient visibility for prime dimensions.",
+      "hypotheses": "The witness must meet every visibility, channel, measurement and postprocessing condition before the exclusion of all simulations is required.",
+      "nonvacuity": "Both assisted protocols and unassisted strategies admit valid examples. Exclusion of every legal simulator is the open part of the assertion.",
+      "quantifiers": "The protocol is fixed first. The negated existential ranges over every finite-dimensional unassisted simulation, with equality tested simultaneously at every sender input, receiver setting and output.",
+      "scope_and_credit": "The four authors ask the attainability question in Section VII. The fixed team theorem settles the distinct two-sender Conjecture one about an optimal average success probability.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f012252eaddd4b27ea5ff0dfd203cedb59293b4bb863c91dc58d6c7832b79679",
+  "repository": "lean4human/L4H-20261211-020510-92D9-IsotropicSteeringThresholdWithProductMeasurements",
+  "reviewer_operation": "site-review-USku5UolEFXMUqY-rMGV9rexqBya031WOFK9pyPgmKw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The 12 April 2024 preprint explicitly poses the present question in Section VII, page seven, and motivates it after Proposition One in Section IV. The frozen source states the isotropic family of Equation twelve, the quoted harmonic benchmark, the single-sender encoding and measurement model of Section II, and the shared-randomness simulation. The reviewed clauses cover the physical visibility interval, the order of quantifiers, both adaptive measurement directions, the Born distribution and the exclusion of a simulator for the entire table. Arbitrarily accurate finite witnesses express the limiting question because settings can be repeated to extend a successful witness. Corollary One gives a finite-setting sufficient bound in prime dimensions and Proposition One proves a necessary condition. The original discussion still asks for attainment of the quoted benchmark.",
+  "source_digest": "3be24fd8c4d42d20cde83c5ae9369ed005ba0748eabe599be237f92e14684e22",
+  "target_id": "proposition"
+}
