@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-020510-92D9-IsotropicSteeringThresholdWithProductMeasurements",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the standard entanglement-assisted prepare-and-measure scenario, can product measurements certify the entanglement of an isotropic state at visibilities arbitrarily close to the steering threshold from above?\n\nFor each integer $d\\ge 2$ let\n$$\n|\\phi_d^+\\rangle=\\frac{1}{\\sqrt d}\\sum_{i=0}^{d-1}|ii\\rangle,\\qquad\n\\rho_v=v|\\phi_d^+\\rangle\\langle\\phi_d^+|+(1-v)\\frac{I_{d^2}}{d^2},\\quad 0\\le v\\le 1.\n$$\nThe steering benchmark quoted in the paper is\n$$\nt_d=\\frac{H_d-1}{d-1},\\qquad H_d=\\sum_{k=1}^{d}\\frac{1}{k}.\n$$\nIs it true that for every such $d$ and every $\\varepsilon>0$ there exist a visibility $v\\in[0,1]$ with $t_d<v<t_d+\\varepsilon$ and a protocol with finitely many settings whose conditional distribution $p(c\\mid x,z)$ cannot be simulated with a $d$-dimensional quantum message and shared classical randomness alone? The finite numbers of inputs, settings and outcomes can depend on $d$ and $\\varepsilon$.",
+          "title": "Can standard entanglement-assisted prepare-and-measure with product measurements reach the isotropic steering threshold?",
+          "value": "The question asks whether increasing the measurement settings lets standard prepare-and-measure experiments with product measurements approach the isotropic steering benchmark under a dimension bound on the message."
+        },
+        "zh": {
+          "statement": "在标准纠缠辅助制备与测量场景中，乘积测量能否在任意接近转向阈值且高于该阈值的可见度下认证各向同性态的纠缠？\n\n对每个整数 $d\\ge 2$，令\n$$\n|\\phi_d^+\\rangle=\\frac{1}{\\sqrt d}\\sum_{i=0}^{d-1}|ii\\rangle,\\qquad\n\\rho_v=v|\\phi_d^+\\rangle\\langle\\phi_d^+|+(1-v)\\frac{I_{d^2}}{d^2},\\quad 0\\le v\\le 1.\n$$\n论文引用的转向基准为\n$$\nt_d=\\frac{H_d-1}{d-1},\\qquad H_d=\\sum_{k=1}^{d}\\frac{1}{k}.\n$$\n是否对每个这样的 $d$ 和每个 $\\varepsilon>0$，都存在可见度 $v\\in[0,1]$ 满足 $t_d<v<t_d+\\varepsilon$，以及一个有限设置协议，使其条件分布 $p(c\\mid x,z)$ 无法只用 $d$ 维量子消息和共享经典随机性模拟？输入数、设置数和结果数都是有限的，可以依赖于 $d$ 和 $\\varepsilon$。",
+          "title": "标准纠缠辅助制备与测量中的乘积测量能逼近各向同性态的转向阈值吗？",
+          "value": "本题考察在仅限制量子消息维数的条件下，增加测量设置能否使标准制备与测量实验中的乘积测量逼近各向同性态的转向基准。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pharnam Bakhshinezhad",
+          "Mohammad Mehboudi",
+          "Carles Roch i Carceller",
+          "Armin Tavakoli"
+        ],
+        "locator": "Section VII, page 7, the discussion paragraph on approaching the steering threshold by increasing the number of measurements.",
+        "path": "README.md",
+        "prior_credit": "Bakhshinezhad, Mehboudi, Roch i Carceller and Tavakoli posed the attainability question and proved the necessary steering condition in Proposition 1. Wiseman, Jones and Doherty derived the isotropic steering benchmark cited in the question.",
+        "revision": "4a565fec4060f54b4df5c711ea8d1adf259a596b",
+        "sha256": "3be24fd8c4d42d20cde83c5ae9369ed005ba0748eabe599be237f92e14684e22"
+      },
+      "state": "preparing",
+      "target_digest": "5130c745fdfed8c80f1b666b3abb27cc33453a1750fbaa76ee3238e37ed196e8"
+    }
+  }
 }
